@@ -45,7 +45,7 @@ export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ project, isOpen, o
 
   if (!isOpen || !project) return null;
 
-  const isRememberFlash = project.id === "rememberflash";
+  const isPrimary = Boolean(project.primary);
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end overflow-hidden" role="dialog" aria-modal="true">
@@ -63,7 +63,7 @@ export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ project, isOpen, o
         {/* Top Control Bar */}
         <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-[#fffdfa]/95 dark:bg-[#18130f]/95 backdrop-blur-md border-b border-[#ebd3b9] dark:border-[#382b20]">
           <div className="flex flex-wrap items-center gap-2.5">
-            {isRememberFlash && (
+            {isPrimary && (
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#964213] text-white shadow-warm-sm">
                 <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
                 <span>Case Principal</span>
@@ -162,11 +162,13 @@ export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ project, isOpen, o
 
           {/* Featured Visual Mockup */}
           <div className="relative rounded-2xl overflow-hidden border border-[#ecd5ba] dark:border-[#382b20] bg-[#faf3e8] dark:bg-[#120e0a] shadow-warm-sm">
-            <div className="aspect-[16/9] w-full overflow-hidden bg-[#faf3e8] dark:bg-[#120e0a] flex items-center justify-center">
+            <div className={`${isPrimary ? "aspect-[16/10] bg-white" : "aspect-[16/9]"} w-full overflow-hidden bg-[#faf3e8] dark:bg-[#120e0a] flex items-center justify-center`}>
               <img
                 src={project.coverImage}
                 alt={project.title}
-                className="w-full h-full object-cover object-top hover:scale-[1.01] transition-transform duration-500"
+                className={`w-full h-full hover:scale-[1.01] transition-transform duration-500 ${
+                  isPrimary ? "object-contain bg-white" : "object-cover object-top"
+                }`}
               />
             </div>
             <div className="p-4 bg-[#f9ecdb] dark:bg-[#201812] border-t border-[#ebd5ba] dark:border-[#382b20] flex flex-wrap items-center justify-between gap-2 text-xs text-[#7b624f] dark:text-[#bda490]">
@@ -367,7 +369,7 @@ export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ project, isOpen, o
                   <div className="pt-2 px-1 flex items-center justify-between text-xs text-[#7b624f] dark:text-[#bda490]">
                     <span className="font-medium">Captura de Tela #{idx + 1}</span>
                     <span className="font-mono text-[10px] bg-[#f5e4cc] dark:bg-[#261d16] px-2 py-0.5 rounded text-[#8e4514] dark:text-[#f8ae74]">
-                      {project.category === "mobile" ? "Android App" : "Web Platform"}
+                      {project.category === "mobile" ? "Android App" : project.category === "ai" ? "CDSS • IA Local" : "Web Platform"}
                     </span>
                   </div>
                 </div>

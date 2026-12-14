@@ -1,3 +1,4 @@
+import OncoScreenImg from "../assets/OncoScreen.jpg";
 import RememberFlashImg from "../assets/RememberFlash.png";
 import RememberFlashIconImg from "../assets/RememberFlash_icon.png";
 import RememberFlashScreen1 from "../assets/RememberFlash_screen1.jpg";
@@ -5,7 +6,6 @@ import RememberFlashScreen2 from "../assets/RememberFlash_screen2.jpg";
 import RememberFlashScreen3 from "../assets/RememberFlash_screen3.jpg";
 import PedidosConectadosImg from "../assets/PedidosConectados.png";
 import AquagestorImg from "../assets/Aquagestor.png";
-import PetGestorImg from "../assets/PetGestor.svg";
 
 export interface TechStackItem {
   name: string;
@@ -17,7 +17,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: "mobile" | "saas" | "ecommerce" | "web";
+  category: "ai" | "mobile" | "saas" | "ecommerce" | "web";
   categoryLabel: string;
   status: "Em Produção" | "Concluído" | "Disponível Online" | "Disponível na Loja" | "Em Finalização";
   year: string;
@@ -25,6 +25,7 @@ export interface Project {
   liveUrl?: string;
   repoUrl?: string;
   featured: boolean;
+  primary?: boolean;
   appIcon?: string;
   coverImage: string;
   galleryImages: string[];
@@ -50,6 +51,76 @@ export interface Project {
 
 export const projectsData: Project[] = [
   {
+    id: "oncoscreen",
+    title: "OncoScreen.AI (OralCare-Vision CDSS)",
+    subtitle: "Sistema Multimodal de Apoio à Decisão Clínica para Triagem Precoce de Câncer de Cabeça e Pescoço — 100% Local em CPU",
+    category: "ai",
+    categoryLabel: "IA Multimodal • HealthTech (CDSS)",
+    status: "Concluído",
+    year: "2025",
+    client: "Saúde Digital & Oncologia",
+    repoUrl: "https://github.com/Joao-Vitor-Marques-Braga/oncoscreen",
+    featured: true,
+    primary: true,
+    coverImage: OncoScreenImg,
+    galleryImages: [OncoScreenImg],
+    tags: ["Python", "FastAPI", "PyTorch", "ConvNeXt-Tiny", "Grad-CAM", "Ollama (Qwen 3B)", "React", "TypeScript"],
+    oneLiner: "CDSS multimodal rodando 100% localmente em CPU (LGPD) com visão computacional ConvNeXt-Tiny, explicabilidade Grad-CAM, Guardrails clínicos e SLM local Qwen 2.5 3B.",
+    desafio: {
+      contexto: "A triagem precoce de lesões na cavidade oral (HNSCC) na atenção primária enfrenta escassez de especialistas em Estomatologia, além de barreiras severas de privacidade clínica (LGPD) e infraestrutura: clínicas e postos de saúde não dispõem de GPUs dedicadas nem podem enviar fotos clínicas de pacientes para APIs externas na nuvem.",
+      dores: [
+        "Risco de falsos-negativos perigosos quando modelos de visão operam isoladamente sem cruzar fatores da anamnese e a regra SUS de persistência superior a 14 dias.",
+        "Modelos de Deep Learning 'caixa-preta' sem explicabilidade visual geram desconfiança médica e sofrem com reflexos de esmalte dentário em fotografias intraorais.",
+        "Dependência de APIs de IA pagas em nuvem inviabiliza a privacidade LGPD e a operação em locais com conectividade restrita."
+      ],
+      objetivoPrincipal: "Arquitetar um sistema clínico multimodal (Visão Computacional + Anamnese Estruturada + SLM Local) executável 100% em CPU comum, unindo rigor científico (estilo PubMed/NCBI), explicabilidade Grad-CAM e guardrails determinísticos de segurança diagnóstica."
+    },
+    solucao: {
+      visaoGeral: "O OncoScreen.AI conecta um pipeline multimodal de 4 estágios em Clean Architecture: uma CNN ConvNeXt-Tiny treinada no Colab (90,62% de acurácia e 0,9601 ROC-AUC) analisa a imagem intraoral gerando mapas de calor Grad-CAM com máscara HSV anti-reflexo; um motor determinístico de Guardrails cruza a visão com 16 fatores da anamnese; uma SLM Qwen 2.5 3B (fine-tuning QLoRA quantizado em GGUF Q4_K_M) via Ollama redige o parecer clínico sanitizado; e o frontend React gera relatórios médicos vetoriais em PDF no navegador.",
+      principaisRecursos: [
+        "Grad-CAM Interativo (Original, Heatmap e Overlay com slider de opacidade 0–100%), máscara HSV de supressão dentária e identificação automática do Quadrante Anatômico.",
+        "Motor de Guardrails Clínicos Determinísticos (ClinicalGuardrailsService) com 16 fatores ponderados, proteção contra falso-negativo (Regra SUS > 14 dias) e filtro de falso-positivo visual.",
+        "SLM Local via Ollama (Qwen 2.5 3B Instruct QLoRA em GGUF Q4_K_M) com sanitização determinística que bloqueia condutas indevidas e direciona corretamente para Estomatologia e biópsia.",
+        "Controle de acesso RBAC (Médico e Paciente), busca/cadastro por CPF mascarado (***.XXX.XXX-**), dashboard de métricas clínicas e exportação de relatório PDF 100% client-side (jsPDF).",
+        "Treinamento reproduzível em Google Colab (GPU T4) com Test-Time Augmentation (TTA), Unsloth 4-bit NF4 e fallback clínico resiliente quando o Ollama está offline."
+      ],
+      fluxosChave: [
+        "Foto Intraoral + Anamnese (16 itens) -> ConvNeXt-Tiny + Grad-CAM (HSV) -> Guardrails Clínicos (Visão × Clínica) -> Parecer SLM Local (Qwen 2.5 3B) -> Relatório PDF & Histórico RBAC."
+      ],
+      resultadosEsperados: "90,62% de acurácia, 0,9056 de Macro F1-Score e 0,9601 de ROC-AUC na validação do modelo de visão, operando integralmente offline em CPU com conformidade LGPD e rastreabilidade visual para o profissional de saúde."
+    },
+    arquitetura: {
+      resumo: "Backend em Clean Architecture pura (Domain, Application, Infrastructure e Presentation) com FastAPI, PyTorch CPU e Ollama, integrado a um Frontend Feature-Based em React 18, TypeScript Strict e testes automatizados com Pytest e Vitest.",
+      stack: [
+        {
+          name: "PyTorch (ConvNeXt-Tiny) & OpenCV Grad-CAM",
+          category: "AI / ML",
+          reason: "Classificação de imagens intraorais (300×300, limiar 0.55) otimizada para CPU com hooks de gradientes para explicabilidade visual e supressão HSV de reflexos dentários."
+        },
+        {
+          name: "Ollama & Qwen 2.5 3B (QLoRA / GGUF Q4_K_M)",
+          category: "AI / ML",
+          reason: "Fine-tuning via Unsloth em formato ChatML quantizado para execução local leve em CPU, gerando pareceres clínicos estruturados em PT-BR sem enviar dados à nuvem."
+        },
+        {
+          name: "Python, FastAPI & Clean Architecture",
+          category: "Backend",
+          reason: "Isolamento estrito do domínio clínico (ClinicalGuardrailsService, Value Objects de CPF e Risco), API assíncrona tipada com Pydantic v2, JWT/Bcrypt, RBAC e SQLite Async."
+        },
+        {
+          name: "React 18, TypeScript Strict, TanStack Query & jsPDF",
+          category: "Frontend",
+          reason: "Interface clínica sóbria inspirada no PubMed/NCBI com visualizador Grad-CAM em tempo real, validação Zod, geração de PDF vetorial no cliente e testes com Vitest."
+        }
+      ],
+      destaquesTecnicos: [
+        "Pipeline 100% local CPU-first (sem GPU dedicada e sem custos de API externa), assegurando privacidade de dados sensíveis sob a LGPD.",
+        "Auto-detecção de pesos .pth com remoção de prefixo backbone. e retrocompatibilidade entre ConvNeXt-Tiny e EfficientNet-B0.",
+        "Cobertura de testes ponta a ponta validando regras de domínio clínico (Pytest) e schemas Zod/RBAC no frontend (Vitest + Testing Library)."
+      ]
+    }
+  },
+  {
     id: "rememberflash",
     title: "RememberFlash: Concursos & IA",
     subtitle: "Ecossistema Inteligente de Estudos com Flashcards SRS, Tutor IA e OCR de Redações Manuscritas",
@@ -66,8 +137,8 @@ export const projectsData: Project[] = [
       RememberFlashScreen2,
       RememberFlashScreen3
     ],
-    tags: ["Kotlin", "Jetpack Compose", "Gemini IA", "ML Kit OCR", "Algoritmo SM-2", "Clean Arch"],
-    oneLiner: "App móvel com repetição espaçada (SRS/SM-2), tutor pedagógico com Google Gemini e avaliação de redações manuscritas por OCR.",
+    tags: ["Kotlin", "Jetpack Compose", "Gemini IA", "Full IA OCR", "PostgreSQL", "Offline-First"],
+    oneLiner: "App móvel com repetição espaçada (SRS/SM-2), tutor pedagógico com Google Gemini e avaliação de redações manuscritas por visão computacional Full IA.",
     desafio: {
       contexto: "Candidatos a concursos públicos e exames de alto rendimento enfrentam uma perda de retenção de até 70% na curva do esquecimento, além da ausência de correção ágil e imparcial para redações escritas à mão em folhas de prova.",
       dores: [
@@ -78,21 +149,21 @@ export const projectsData: Project[] = [
       objetivoPrincipal: "Construir um app Android nativo de alto desempenho que combine a ciência cognitiva de repetição espaçada com inteligência artificial multimodal em tempo real."
     },
     solucao: {
-      visaoGeral: "O RememberFlash integra repetição espaçada automatizada via algoritmo SuperMemo-2 (SM-2) com uma suíte de inteligência artificial. O estudante fotografa sua redação manuscrita e o app realiza o OCR do texto diretamente na folha, avaliando competências conforme as bancas examinadoras, acompanhado por um tutor pedagógico alimentado pelo Google Gemini.",
+      visaoGeral: "O RememberFlash integra repetição espaçada automatizada via algoritmo SuperMemo-2 (SM-2) com uma suíte de inteligência artificial. O estudante fotografa sua redação manuscrita e o app realiza a leitura óptica neural do texto diretamente na folha, avaliando competências conforme as bancas examinadoras, acompanhado por um tutor pedagógico alimentado pelo Google Gemini.",
       principaisRecursos: [
         "Repetição Espaçada Inteligente (SRS / SM-2) que agenda revisões antes do esquecimento.",
         "Tutor Pedagógico 24/7 integrado com a API do Google Gemini para elucidação de jurisprudências e teoria.",
-        "Correção de Redação com OCR de Manuscritos, analisando coesão, gramática e estrutura discursiva.",
+        "Correção de Redação com Visão Computacional & Full IA, analisando coesão, gramática e estrutura discursiva.",
         "Leitor e extrator automático de editais em PDF para organização de metas diárias.",
         "Simulados customizados com cronômetro realista e métricas de acertos por disciplina."
       ],
       fluxosChave: [
-        "Foto da redação manuscrita -> Processamento OCR -> Análise de competências com Gemini -> Devolutiva detalhada com pontos de melhoria e nota."
+        "Foto da redação manuscrita -> Pipeline Full IA (OCR Neural) -> Análise de competências com Gemini -> Devolutiva detalhada com pontos de melhoria e nota."
       ],
       resultadosEsperados: "Aumento de até 3x na retenção de memória de longo prazo e redução de 80% no tempo de feedback de redações discursivas."
     },
     arquitetura: {
-      resumo: "Arquitetura moderna nativa Android em Kotlin com Jetpack Compose, seguindo princípios estritos de Clean Architecture, MVVM e injeção de dependências.",
+      resumo: "Arquitetura moderna nativa Android em Kotlin com Jetpack Compose, seguindo princípios estritos de Clean Architecture, MVVM e sincronização offline-first com PostgreSQL.",
       stack: [
         {
           name: "Kotlin & Jetpack Compose",
@@ -257,73 +328,6 @@ export const projectsData: Project[] = [
         "Componentes reutilizáveis de checklist com marcação por coordenadas em SVG."
       ]
     }
-  },
-  {
-    id: "petgestor",
-    title: "PetFlow Gestor",
-    subtitle: "Sistema Especializado de Gestão Operacional para Pet Shops, Banho & Tosa e Clínicas",
-    category: "saas",
-    categoryLabel: "SaaS • Gestão Pet",
-    status: "Em Finalização",
-    year: "2024 / 2025",
-    client: "Segmento Pet & Veterinário",
-    featured: true,
-    coverImage: PetGestorImg,
-    galleryImages: [PetGestorImg],
-    tags: ["React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "WhatsApp API"],
-    oneLiner: "Gestão completa de agenda de banho e tosa, prontuário pet, controle de vacinas e comanda eletrônica com avisos no WhatsApp.",
-    desafio: {
-      contexto: "Pet shops e centros de estética animal lidam diariamente com cancelamentos de última hora, desorganização no controle de banho e tosa e dificuldade no acompanhamento de pacotes mensais e comissões dos profissionais.",
-      dores: [
-        "Faltas e atrasos recorrentes de tutores por falta de lembretes automatizados.",
-        "Perda de histórico de preferências do animal (alergias de pele, tipo de tosa, comportamento).",
-        "Controle manual de comandas e divisão confusa de comissões de tosadores e banhistas."
-      ],
-      objetivoPrincipal: "Desenvolver um sistema intuitivo, rápido e visual que simplifique o balcão do pet shop e fidelize tutores com atendimento transparente."
-    },
-    solucao: {
-      visaoGeral: "O PetFlow Gestor une uma agenda visual interativa com divisão de baias de atendimento, histórico clínico e estético do pet, emissão rápida de comandas e disparo automático de mensagens no WhatsApp avisando quando o animal está pronto.",
-      principaisRecursos: [
-        "Agenda visual drag-and-drop com status em tempo real (Aguardando, Em Banho, Secagem, Pronto).",
-        "Prontuário completo do pet com fotos, registro de vacinas, alergias e histórico de atendimentos.",
-        "Disparo automatizado de WhatsApp com confirmação de horário e aviso de retirada do pet.",
-        "Comanda eletrônica e controle financeiro com rateio automático de comissões por colaborador."
-      ],
-      fluxosChave: [
-        "Agendamento do tutor -> Check-in com observações de pele/pelagem -> Fila de banho & tosa -> Mensagem automática no WhatsApp -> Check-out com comanda finalizada."
-      ],
-      resultadosEsperados: "Redução de mais de 45% nas faltas através de confirmações automáticas e economia de até 2 horas diárias no fechamento de caixa."
-    },
-    arquitetura: {
-      resumo: "Arquitetura web escalável com foco em tempo de resposta instantâneo nas telas de recepção e alta segurança nos dados cadastrais dos tutores e animais.",
-      stack: [
-        {
-          name: "React & TypeScript",
-          category: "Frontend",
-          reason: "Interface fluida com drag-and-drop de alta performance para reorganização ágil da fila de atendimento."
-        },
-        {
-          name: "Tailwind CSS",
-          category: "Frontend",
-          reason: "Construção de componentes com ergonomia visual pensada para telas de balcão e alta legibilidade sob iluminação de loja."
-        },
-        {
-          name: "Node.js & PostgreSQL",
-          category: "Backend",
-          reason: "Modelagem relacional sólida para históricos de atendimentos, vínculos de animais a tutores e lançamentos financeiros."
-        },
-        {
-          name: "WhatsApp Business API",
-          category: "DevOps / Tools",
-          reason: "Comunicação direta com tutores com lembretes automáticos e links de acompanhamento."
-        }
-      ],
-      destaquesTecnicos: [
-        "Pipeline reativo de atualização de fila operacional sem necessidade de recarregar a página.",
-        "Cálculo automatizado de comissões escalonadas por tipo de serviço e profissional.",
-        "Mecanismo de fallback para operação contínua em momentos de conexão intermitente."
-      ]
-    }
   }
 ];
 
@@ -339,36 +343,45 @@ export interface SolutionCategory {
 
 export const solutionsCategories: SolutionCategory[] = [
   {
+    id: "ai-systems",
+    title: "IA Multimodal, Visão & SLMs Locais",
+    description: "Desenvolvimento de pipelines de IA aplicados a problemas reais com PyTorch, Grad-CAM, fine-tuning QLoRA e modelos locais via Ollama sob conformidade LGPD.",
+    iconName: "Zap",
+    accentColor: "text-amber-800 dark:text-amber-300",
+    badgeBg: "bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800",
+    features: ["Visão Computacional & Grad-CAM", "SLMs locais em CPU (Ollama / GGUF)", "Guardrails determinísticos & LGPD"]
+  },
+  {
     id: "mobile-apps",
     title: "Aplicações Mobile com IA & Kotlin",
-    description: "Aplicativos móveis nativos e híbridos de alta performance com Jetpack Compose, IA multimodal e arquitetura escalável.",
+    description: "Aplicativos móveis nativos e híbridos de alta performance com Jetpack Compose, IA multimodal e arquitetura offline-first escalável.",
     iconName: "Smartphone",
     accentColor: "text-amber-800 dark:text-amber-300",
     badgeBg: "bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800",
-    features: ["UI nativa fluida a 120Hz", "Inteligência Artificial & OCR", "Arquitetura offline-first"]
+    features: ["UI nativa fluida a 120Hz", "Inteligência Artificial & OCR Neural", "Arquitetura offline-first com Room/Postgres"]
   },
   {
     id: "microsaas",
     title: "MicroSaaS & Plataformas de Gestão",
-    description: "Sistemas completos para automação de negócios: controle de fluxo, ordens de serviço, comandas e sincronização em tempo real.",
+    description: "Sistemas completos para automação de negócios: controle de fluxo, ordens de serviço, painéis clínicos/operacionais e sincronização em tempo real.",
     iconName: "Gauge",
     accentColor: "text-amber-800 dark:text-amber-300",
     badgeBg: "bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800",
-    features: ["Tempo real (WebSockets / Firebase)", "Painéis Kanban ergonômicos", "Notificações WhatsApp integradas"]
+    features: ["Tempo real (WebSockets / Firebase)", "Clean Architecture (FastAPI / Node)", "Relatórios PDF & RBAC seguro"]
   },
   {
     id: "web-apps",
     title: "Web Apps & SPAs de Alta Performance",
-    description: "Aplicações web modernas, reativas e responsivas desenvolvidas com React e TypeScript para aceleração de processos operacionais.",
+    description: "Aplicações web modernas, reativas e responsivas desenvolvidas com React e TypeScript para aceleração de processos críticos.",
     iconName: "Layout",
     accentColor: "text-amber-800 dark:text-amber-300",
     badgeBg: "bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800",
-    features: ["Renderização ultrarrápida", "Arquitetura de componentes limpos", "Integração com APIs RESTful"]
+    features: ["Renderização ultrarrápida", "Arquitetura Feature-Based limpa", "Integração com APIs RESTful"]
   },
   {
     id: "ui-ux-design",
     title: "UI/UX Design & Design Systems",
-    description: "Criação de interfaces elegantes no Figma e implementação pixel-perfect com atenção meticulosa a espaçamentos e usabilidade.",
+    description: "Criação de interfaces elegantes no Figma e implementação pixel-perfect com atenção meticulosa a espaçamentos, contraste e usabilidade.",
     iconName: "Palette",
     accentColor: "text-amber-800 dark:text-amber-300",
     badgeBg: "bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800",
@@ -377,19 +390,10 @@ export const solutionsCategories: SolutionCategory[] = [
   {
     id: "ecommerce-catalog",
     title: "Sistemas de Pedidos & Conversão",
-    description: "Fluxos de pedidos, catálogos e canais de checkout pensados para eliminar fricção e acelerar as vendas comerciais.",
+    description: "Fluxos de pedidos, catálogos e canais de atendimento pensados para eliminar fricção e acelerar a operação comercial.",
     iconName: "ShoppingBag",
     accentColor: "text-amber-800 dark:text-amber-300",
     badgeBg: "bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800",
     features: ["Geração instantânea de pedidos", "Métricas em tempo real", "Experiência mobile impecável"]
-  },
-  {
-    id: "performance-seo",
-    title: "Engenharia de Performance & Clean Code",
-    description: "Código tipado com TypeScript, modularidade estrita e foco em tempos de carregamento instantâneos (Core Web Vitals verdes).",
-    iconName: "Zap",
-    accentColor: "text-amber-800 dark:text-amber-300",
-    badgeBg: "bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800",
-    features: ["Bundle otimizado", "Boas práticas de acessibilidade", "Zero dependências redundantes"]
   }
 ];

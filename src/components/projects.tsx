@@ -17,6 +17,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
 
   const categories = [
     { id: "all", label: "Todos os Cases (4)" },
+    { id: "ai", label: "IA & HealthTech" },
     { id: "mobile", label: "Mobile & IA" },
     { id: "saas", label: "SaaS & Gestão" },
   ];
@@ -66,7 +67,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {filteredProjects.map((project, idx) => {
-            const isRememberFlash = project.id === "rememberflash";
+            const isPrimary = Boolean(project.primary);
 
             return (
               <div
@@ -75,14 +76,14 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                 data-aos-delay={idx * 80}
                 onClick={() => onSelectProject(project)}
                 className={`group relative rounded-3xl bg-[#fffdfa] dark:bg-[#1a140f] border transition-all duration-200 hover:-translate-y-1.5 shadow-warm-md hover:shadow-warm-xl cursor-pointer flex flex-col overflow-hidden ${
-                  isRememberFlash
+                  isPrimary
                     ? "border-[#c98e54] dark:border-[#966336] ring-2 ring-[#c98e54]/30 md:col-span-2 lg:col-span-2"
                     : "border-[#ecd4bb] dark:border-[#382b20] hover:border-[#cf9e6e] dark:hover:border-[#674b37]"
                 }`}
               >
                 {/* Visual Preview */}
                 <div className={`relative overflow-hidden bg-[#faf1e5] dark:bg-[#120e0a] border-b border-[#ebd3b9] dark:border-[#36291f] ${
-                  isRememberFlash ? "aspect-[21/9] sm:aspect-[2.4/1]" : "aspect-[16/10]"
+                  isPrimary ? "aspect-[16/10]" : "aspect-[16/10]"
                 }`}>
                   <img
                     src={project.coverImage}
@@ -93,7 +94,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
 
                   {/* Top Left Badges */}
                   <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
-                    {isRememberFlash && (
+                    {isPrimary && (
                       <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#964213] text-white shadow-warm-md border border-[#c56824]">
                         <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
                         <span>Projeto Principal</span>

@@ -63,10 +63,10 @@ export const AboutMe: React.FC = () => {
           <div className="lg:col-span-7 space-y-6" data-aos="fade-left">
             <div className="space-y-4 text-[#57402f] dark:text-[#d2bea9] leading-relaxed text-base sm:text-lg">
               <p>
-                Olá! Sou o <strong className="text-[#24150b] dark:text-white">João Vitor</strong>, desenvolvedor de software especializado no ecossistema <span className="text-[#964213] dark:text-[#f8ae74] font-semibold">Kotlin & Android, React, TypeScript, Tailwind CSS e Inteligência Artificial</span>.
+                Olá! Sou o <strong className="text-[#24150b] dark:text-white">João Vitor</strong>, desenvolvedor de software especializado no ecossistema <span className="text-[#964213] dark:text-[#f8ae74] font-semibold">Python (FastAPI & PyTorch), React, TypeScript, Kotlin e Inteligência Artificial Multimodal</span>.
               </p>
               <p>
-                Criei produtos como o <strong className="text-[#24150b] dark:text-white">RememberFlash</strong> (aplicativo nativo de repetição espaçada com IA pedagógica e OCR de manuscritos na Google Play Store), o <strong className="text-[#24150b] dark:text-white">Pedidos Conectados</strong>, o <strong className="text-[#24150b] dark:text-white">Aquagestor</strong> e sistemas sob medida para gestão de negócios.
+                Criei soluções como o <strong className="text-[#24150b] dark:text-white">OncoScreen.AI</strong> (sistema multimodal de apoio à decisão clínica para triagem precoce de câncer oral rodando 100% em CPU com Grad-CAM e SLM local), o <strong className="text-[#24150b] dark:text-white">RememberFlash</strong> (app nativo de repetição espaçada com IA pedagógica e OCR neural), além do <strong className="text-[#24150b] dark:text-white">Pedidos Conectados</strong> e do <strong className="text-[#24150b] dark:text-white">Aquagestor</strong>.
               </p>
               <p>
                 Minha abordagem une a solidez técnica da Engenharia de Software com princípios ergonômicos de UI/UX, entregando soluções ágeis, escaláveis e com foco obsessivo em valor de negócio.

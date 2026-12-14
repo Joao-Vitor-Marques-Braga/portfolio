@@ -19,7 +19,8 @@ import {
   SiKotlin,
   SiFigma, 
   SiGit,
-  SiPostgresql
+  SiPostgresql,
+  SiPython
 } from "react-icons/si";
 import { 
   TbBrandReactNative 
@@ -41,13 +42,13 @@ interface SkillGroup {
 export const Skills: React.FC = () => {
   const skillGroups: SkillGroup[] = [
     {
-      title: "Mobile & IA",
-      description: "Aplicações móveis nativas e inteligência artificial aplicada em produção.",
+      title: "IA, Visão Computacional & Mobile",
+      description: "Modelos de IA locais e multimodais, visão computacional e apps móveis nativos.",
       categoryIcon: <Smartphone className="w-5 h-5 text-[#964213] dark:text-[#f8ae74]" />,
       skills: [
+        { name: "PyTorch & Grad-CAM", level: "Avançado", icon: <Cpu className="w-6 h-6 text-amber-600" /> },
+        { name: "Ollama / SLMs & Gemini", level: "Avançado", icon: <Sparkles className="w-6 h-6 text-blue-600" /> },
         { name: "Kotlin & Compose", level: "Avançado", icon: <SiKotlin className="text-2xl text-purple-600" /> },
-        { name: "Google Gemini IA", level: "Avançado", icon: <Cpu className="w-6 h-6 text-amber-600" /> },
-        { name: "ML Kit OCR", level: "Avançado", icon: <Sparkles className="w-6 h-6 text-blue-600" /> },
         { name: "React Native", level: "Intermediário/Avançado", icon: <TbBrandReactNative className="text-2xl text-cyan-600" /> },
       ],
     },
@@ -64,24 +65,24 @@ export const Skills: React.FC = () => {
     },
     {
       title: "Backend & Dados",
-      description: "APIs RESTful, persistência em tempo real e orquestração de bancos relacionais.",
+      description: "APIs RESTful assíncronas, Clean Architecture e bancos relacionais e offline-first.",
       categoryIcon: <Terminal className="w-5 h-5 text-[#964213] dark:text-[#f8ae74]" />,
       skills: [
+        { name: "Python & FastAPI", level: "Avançado", icon: <SiPython className="text-2xl text-amber-600" /> },
         { name: "Node.js & Express", level: "Avançado", icon: <SiNodedotjs className="text-2xl text-emerald-600" /> },
-        { name: "Firebase (Firestore)", level: "Avançado", icon: <SiFirebase className="text-2xl text-amber-500" /> },
-        { name: "PostgreSQL", level: "Intermediário", icon: <SiPostgresql className="text-2xl text-blue-500" /> },
+        { name: "PostgreSQL & Firebase", level: "Avançado", icon: <SiPostgresql className="text-2xl text-blue-500" /> },
         { name: "SQLite & Room", level: "Avançado", icon: <SiSqlite className="text-2xl text-sky-600" /> },
       ],
     },
     {
       title: "Engenharia & Ferramentas",
-      description: "Arquitetura limpa, controle de versão e fluxos contínuos de desenvolvimento.",
+      description: "Arquitetura limpa, testes automatizados, controle de versão e integração contínua.",
       categoryIcon: <Wrench className="w-5 h-5 text-[#964213] dark:text-[#f8ae74]" />,
       skills: [
         { name: "Clean Architecture", level: "Avançado", icon: <Code2 className="w-6 h-6 text-[#964213]" /> },
+        { name: "Pytest & Vitest", level: "Avançado", icon: <Terminal className="w-6 h-6 text-teal-600" /> },
         { name: "Git & GitHub", level: "Avançado", icon: <SiGit className="text-2xl text-orange-500" /> },
-        { name: "MVVM / State Mgmt", level: "Avançado", icon: <Terminal className="w-6 h-6 text-teal-600" /> },
-        { name: "WhatsApp API", level: "Avançado", icon: <Sparkles className="w-6 h-6 text-emerald-600" /> },
+        { name: "Firebase / Realtime", level: "Avançado", icon: <SiFirebase className="text-2xl text-amber-500" /> },
       ],
     },
   ];

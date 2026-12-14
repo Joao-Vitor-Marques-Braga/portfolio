@@ -81,7 +81,7 @@ function PortfolioApp() {
 
                 {/* Subtitle */}
                 <p className="text-base sm:text-lg text-[#614936] dark:text-[#d3beab] max-w-2xl leading-relaxed">
-                  Sou <strong className="text-[#24160c] dark:text-[#fff6ed] font-semibold">João Vitor Marques Braga</strong>, desenvolvedor de software e designer UI/UX. Criador do <strong className="text-[#964213] dark:text-[#f7a86f]">RememberFlash</strong> (Concursos & IA), plataformas SaaS de alto volume e sistemas de gestão operacional.
+                  Sou <strong className="text-[#24160c] dark:text-[#fff6ed] font-semibold">João Vitor Marques Braga</strong>, desenvolvedor de software e designer UI/UX. Criador do <strong className="text-[#964213] dark:text-[#f7a86f]">OncoScreen.AI</strong> (CDSS Multimodal 100% Local), do <strong className="text-[#964213] dark:text-[#f7a86f]">RememberFlash</strong> (Concursos & IA) e de plataformas SaaS em produção.
                 </p>
 
                 {/* Action Buttons */}
@@ -119,15 +119,15 @@ function PortfolioApp() {
                 <div className="pt-3 flex items-center gap-5 text-xs text-[#755c48] dark:text-[#bda591]">
                   <div className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-[#964213] dark:text-[#f3a66d]" />
-                    <span className="font-medium">Kotlin & Mobile IA</span>
+                    <span className="font-medium">Python, PyTorch & IA Local</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-[#964213] dark:text-[#f3a66d]" />
-                    <span className="font-medium">React, TS & SaaS</span>
+                    <span className="font-medium">React, TS & Kotlin</span>
                   </div>
                   <div className="flex items-center gap-1.5 hidden sm:flex">
                     <CheckCircle2 className="w-4 h-4 text-[#964213] dark:text-[#f3a66d]" />
-                    <span className="font-medium">UI/UX & Código Limpo</span>
+                    <span className="font-medium">Clean Architecture & UI/UX</span>
                   </div>
                 </div>
 
@@ -200,10 +200,10 @@ function PortfolioApp() {
             <div className="mt-16 sm:mt-24 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 pt-10 border-t border-[#ebd3b9] dark:border-[#33261d]" data-aos="fade-up">
               <div className="p-5 rounded-2xl bg-[#fffdfa] dark:bg-[#1d1611] border border-[#edd7bf] dark:border-[#382b20] text-center space-y-1 shadow-warm-sm">
                 <div className="text-2xl sm:text-3xl font-extrabold text-[#27180e] dark:text-white flex items-center justify-center gap-1">
-                  <span>RememberFlash</span>
+                  <span>OncoScreen.AI</span>
                 </div>
                 <div className="text-xs sm:text-sm text-[#7e624c] dark:text-[#cbb39e] font-medium">
-                  App Flagship na Google Play
+                  CDSS Multimodal • 0.96 ROC-AUC
                 </div>
               </div>
 
@@ -212,7 +212,7 @@ function PortfolioApp() {
                   4 Cases
                 </div>
                 <div className="text-xs sm:text-sm text-[#7e624c] dark:text-[#cbb39e] font-medium">
-                  SaaS, Mobile & Gestão
+                  IA Clínica, Mobile & SaaS
                 </div>
               </div>
 
@@ -221,7 +221,7 @@ function PortfolioApp() {
                   100%
                 </div>
                 <div className="text-xs sm:text-sm text-[#7e624c] dark:text-[#cbb39e] font-medium">
-                  TypeScript & Kotlin Clean Code
+                  Clean Arch, Python, TS & Kotlin
                 </div>
               </div>
 
